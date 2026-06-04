@@ -5,7 +5,1141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="나를 소개하는 개인 홈페이지">
   <title>나의 자기소개 홈페이지</title>
+  <link rel="preconnect" hr<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="회사 지원을 위한 자기소개 포트폴리오">
+  <title>이름 | 자기소개 포트폴리오</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #5f6b7a;
+      --blue: #1d4ed8;
+      --blue-soft: #eef4ff;
+      --line: #dfe5ec;
+      --paper: #ffffff;
+      --background: #f6f8fb;
+      --accent: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3 { margin-top: 0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 0 clamp(22px, 7vw, 110px);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 70px;
+      align-items: center;
+      min-height: 620px;
+      padding: 100px clamp(22px, 9vw, 150px);
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.5), transparent 25%),
+        linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: clamp(2.8rem, 6vw, 5.6rem);
+      line-height: 1.13;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span { color: #93c5fd; }
+
+    .hero-description {
+      max-width: 620px;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button.primary {
+      color: var(--ink);
+      background: white;
+      border-color: white;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .button.primary:hover { background: #eaf2ff; }
+
+    .profile-panel {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      width: 126px;
+      height: 126px;
+      margin-bottom: 28px;
+      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .profile-panel dl { margin: 0; }
+    .profile-panel div {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .profile-panel div:last-child { border-bottom: 0; }
+    dt { color: #93c5fd; font-size: 0.82rem; font-weight: 700; }
+    dd { margin: 0; color: rgba(255, 255, 255, 0.9); font-size: 0.92rem; }
+
+    .section {
+      padding: 100px clamp(22px, 9vw, 150px);
+      background: var(--paper);
+    }
+
+    .section.alt { background: var(--background); }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .section-number {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.25;
+      letter-spacing: -0.05em;
+    }
+
+    .section-lead {
+      align-self: end;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .summary-card {
+      padding: 30px;
+      background: var(--blue-soft);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .summary-card p { margin-bottom: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .skill-card p { margin-bottom: 20px; color: var(--muted); font-size: 0.94rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 980px;
+      margin-left: auto;
+      padding-left: 30px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 48px 26px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 7px;
+      left: -37px;
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border: 4px solid var(--background);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .timeline-meta {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline-item p { margin-bottom: 12px; color: var(--muted); }
+    .timeline-item ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.94rem; }
+
+    .work-style {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .work-style article {
+      padding-top: 24px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .work-style span {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .work-style h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .work-style p { margin-bottom: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .contact {
+      padding: 90px 22px;
+      color: white;
+      background: #0f172a;
+      text-align: center;
+    }
+
+    .contact h2 { margin-bottom: 18px; }
+    .contact p { margin-bottom: 26px; color: rgba(255, 255, 255, 0.66); }
+    .contact-link {
+      display: inline-block;
+      padding-bottom: 4px;
+      color: #93c5fd;
+      border-bottom: 1px solid #93c5fd;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 22px;
+      color: #94a3b8;
+      background: #0b1120;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 850px) {
+      nav { display: none; }
+      .hero, .section-heading { grid-template-columns: 1fr; }
+      .hero { gap: 45px; padding-top: 80px; }
+      .profile-panel { max-width: 480px; }
+      .summary-grid, .work-style { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .section-heading { gap: 18px; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 2.65rem; }
+      .section { padding: 72px 20px; }
+      .hero { padding: 70px 20px; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .profile-panel { padding: 24px; }
+      .timeline { padding-left: 18px; }
+      .timeline-item { padding-left: 18px; }
+      .timeline-item::before { left: -25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">NAME PORTFOLIO</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#skills">역량</a>
+      <a href="#experience">경력·프로젝트</a>
+      <a href="#work">업무 방식</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">PROFESSIONAL INTRODUCTION</p>
+        <h1>문제를 이해하고<br><span>결과로 증명하는</span><br>지원자, 이름입니다.</h1>
+        <p class="hero-description">
+          지원 직무에 필요한 역량을 꾸준히 쌓아왔으며, 맡은 일은 책임감 있게 끝까지 수행합니다.
+          새로운 환경에서도 빠르게 배우고 동료와 협업하며 더 나은 결과를 만드는 사람입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">자기소개 보기</a>
+          <a class="button" href="#experience">경력 및 프로젝트 보기</a>
+        </div>
+      </div>
+
+      <aside class="profile-panel" aria-label="지원자 기본 정보">
+        <div class="photo-placeholder">증명사진<br>영역</div>
+        <dl>
+          <div><dt>이름</dt><dd>이름을 입력하세요</dd></div>
+          <div><dt>지원 직무</dt><dd>지원 직무를 입력하세요</dd></div>
+          <div><dt>경력</dt><dd>신입 / 경력 0년</dd></div>
+          <div><dt>이메일</dt><dd>your-email@example.com</dd></div>
+          <div><dt>연락처</dt><dd>010-0000-0000</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">01 / ABOUT ME</p>
+          <h2>저는 이런<br>사람입니다.</h2>
+        </div>
+        <p class="section-lead">
+          회사와 직무에 맞게 아래 세 가지 핵심 강점을 수정하세요.
+          추상적인 표현보다 실제 경험을 함께 적으면 설득력이 높아집니다.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <strong>책임감 있는 실행력</strong>
+          <p>목표와 우선순위를 명확히 정하고, 맡은 업무는 일정 안에 완성하기 위해 끝까지 노력합니다.</p>
+        </article>
+        <article class="summary-card">
+          <strong>빠른 학습과 적응</strong>
+          <p>새로운 지식과 도구를 적극적으로 배우며 변화하는 환경에 유연하게 적응합니다.</p>
+        </article>
+        <article class="summary-card">
+          <strong>협업과 소통</strong>
+          <p>상대방의 의견을 경청하고 진행 상황을 투명하게 공유하며 함께 성과를 만듭니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="skills">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">02 / CORE COMPETENCIES</p>
+          <h2>직무 역량</h2>
+        </div>
+        <p class="section-lead">
+          지원하는 직무와 관련된 기술, 자격증, 업무 능력을 작성하는 영역입니다.
+        </p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>직무 전문성</h3>
+          <p>지원 직무에서 활용할 수 있는 전공 지식과 실무 경험을 구체적으로 작성하세요.</p>
+          <div class="tags"><span class="tag">역량 1</span><span class="tag">역량 2</span><span class="tag">역량 3</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>문제 해결</h3>
+          <p>문제의 원인을 분석하고 가능한 해결 방법을 비교하여 실행하는 능력을 갖추고 있습니다.</p>
+          <div class="tags"><span class="tag">분석력</span><span class="tag">실행력</span><span class="tag">개선</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>업무 도구</h3>
+          <p>실제로 사용할 수 있는 프로그램, 소프트웨어, 장비 등을 작성하세요.</p>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">업무 도구</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>자격 및 교육</h3>
+          <p>직무 관련 자격증, 교육 이수 내역, 어학 능력 등을 작성하세요.</p>
+          <div class="tags"><span class="tag">자격증</span><span class="tag">교육 과정</span><span class="tag">어학</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">03 / EXPERIENCE</p>
+          <h2>경력 및<br>프로젝트</h2>
+        </div>
+        <p class="section-lead">
+          경험을 작성할 때는 역할, 행동, 결과가 드러나도록 수치와 성과를 함께 표현하세요.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="timeline-meta">20XX.00 - 20XX.00 · 회사명 또는 프로젝트명</p>
+          <h3>주요 업무 또는 프로젝트 제목</h3>
+          <p>프로젝트의 목적과 본인이 담당한 역할을 한두 문장으로 설명하세요.</p>
+          <ul>
+            <li>담당 업무와 구체적인 실행 내용을 작성하세요.</li>
+            <li>업무 결과 또는 개선 성과를 수치로 작성하면 좋습니다.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-meta">20XX.00 - 20XX.00 · 회사명 또는 활동명</p>
+          <h3>두 번째 경험 제목</h3>
+          <p>아르바이트, 학교 활동, 동아리, 교육 과정도 직무와 연결하여 작성할 수 있습니다.</p>
+          <ul>
+            <li>문제를 발견하고 해결한 경험을 작성하세요.</li>
+            <li>동료 또는 고객과 협업한 방식을 작성하세요.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-meta">20XX.00 - 20XX.00 · 교육기관 또는 학교명</p>
+          <h3>교육 및 전공 경험</h3>
+          <p>지원 직무에 도움이 되는 전공, 수업, 교육 이수 내용을 작성하세요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="work">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">04 / HOW I WORK</p>
+          <h2>업무 방식</h2>
+        </div>
+        <p class="section-lead">
+          입사 후 어떤 태도로 일할 사람인지 보여주는 영역입니다.
+        </p>
+      </div>
+
+      <div class="work-style">
+        <article>
+          <span>01</span>
+          <h3>목표를 먼저 이해합니다</h3>
+          <p>업무의 목적과 기대 결과를 확인한 뒤 중요한 일부터 차근차근 실행합니다.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>진행 상황을 공유합니다</h3>
+          <p>혼자 판단하기보다 필요한 내용을 적절한 시점에 공유하여 협업의 효율을 높입니다.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>결과를 돌아보고 개선합니다</h3>
+          <p>완료한 업무를 다시 살펴보고 다음에는 더 잘할 수 있는 방법을 찾습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">CONTACT</p>
+      <h2>함께 성장하며 기여하겠습니다.</h2>
+      <p>읽어주셔서 감사합니다. 자세한 이야기는 면접에서 말씀드리겠습니다.</p>
+      <a class="contact-link" href="mailto:your-email@example.com">your-email@example.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> 이름. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="열관리·공력·제어를 연결하는 기계공학 엔지니어 이상진의 자기소개 포트폴리오">
+  <title>이상진 | 자기소개 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #5f6b7a;
+      --blue: #1d4ed8;
+      --blue-soft: #eef4ff;
+      --line: #dfe5ec;
+      --paper: #ffffff;
+      --background: #f6f8fb;
+      --accent: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3 { margin-top: 0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 0 clamp(22px, 7vw, 110px);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 70px;
+      align-items: center;
+      min-height: 620px;
+      padding: 100px clamp(22px, 9vw, 150px);
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.5), transparent 25%),
+        linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: clamp(2.8rem, 6vw, 5.6rem);
+      line-height: 1.13;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span { color: #93c5fd; }
+
+    .hero-description {
+      max-width: 620px;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button.primary {
+      color: var(--ink);
+      background: white;
+      border-color: white;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .button.primary:hover { background: #eaf2ff; }
+
+    .profile-panel {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      width: 126px;
+      height: 126px;
+      margin-bottom: 28px;
+      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .profile-panel dl { margin: 0; }
+    .profile-panel div {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .profile-panel div:last-child { border-bottom: 0; }
+    dt { color: #93c5fd; font-size: 0.82rem; font-weight: 700; }
+    dd { margin: 0; color: rgba(255, 255, 255, 0.9); font-size: 0.92rem; }
+
+    .section {
+      padding: 100px clamp(22px, 9vw, 150px);
+      background: var(--paper);
+    }
+
+    .section.alt { background: var(--background); }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .section-number {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.25;
+      letter-spacing: -0.05em;
+    }
+
+    .section-lead {
+      align-self: end;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .summary-card {
+      padding: 30px;
+      background: var(--blue-soft);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .summary-card p { margin-bottom: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .skill-card p { margin-bottom: 20px; color: var(--muted); font-size: 0.94rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 980px;
+      margin-left: auto;
+      padding-left: 30px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 48px 26px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 7px;
+      left: -37px;
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border: 4px solid var(--background);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .timeline-meta {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline-item p { margin-bottom: 12px; color: var(--muted); }
+    .timeline-item ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.94rem; }
+
+    .work-style {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .work-style article {
+      padding-top: 24px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .work-style span {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .work-style h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .work-style p { margin-bottom: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .contact {
+      padding: 90px 22px;
+      color: white;
+      background: #0f172a;
+      text-align: center;
+    }
+
+    .contact h2 { margin-bottom: 18px; }
+    .contact p { margin-bottom: 26px; color: rgba(255, 255, 255, 0.66); }
+    .contact-link {
+      display: inline-block;
+      padding-bottom: 4px;
+      color: #93c5fd;
+      border-bottom: 1px solid #93c5fd;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 22px;
+      color: #94a3b8;
+      background: #0b1120;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 850px) {
+      nav { display: none; }
+      .hero, .section-heading { grid-template-columns: 1fr; }
+      .hero { gap: 45px; padding-top: 80px; }
+      .profile-panel { max-width: 480px; }
+      .summary-grid, .work-style { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .section-heading { gap: 18px; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 2.65rem; }
+      .section { padding: 72px 20px; }
+      .hero { padding: 70px 20px; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .profile-panel { padding: 24px; }
+      .timeline { padding-left: 18px; }
+      .timeline-item { padding-left: 18px; }
+      .timeline-item::before { left: -25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">SANGJIN LEE PORTFOLIO</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#skills">역량</a>
+      <a href="#experience">경력·프로젝트</a>
+      <a href="#work">업무 방식</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">PROFESSIONAL INTRODUCTION</p>
+        <h1>열관리·공력·제어를<br><span>하나의 시스템으로</span><br>연결하는 이상진입니다.</h1>
+        <p class="hero-description">
+          자작자동차의 냉각 성능 개선부터 반도체 열 평가 장비의 제어 모듈과 UI 개발까지,
+          서로 다른 분야의 요구사항을 검증 가능한 결과로 바꾸는 기계공학 엔지니어를 지향합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">자기소개 보기</a>
+          <a class="button" href="#experience">경력 및 프로젝트 보기</a>
+        </div>
+      </div>
+
+      <aside class="profile-panel" aria-label="지원자 기본 정보">
+        <div class="photo-placeholder">SANGJIN<br>LEE</div>
+        <dl>
+          <div><dt>이름</dt><dd>이상진</dd></div>
+          <div><dt>전공</dt><dd>한양대학교 ERICA 기계공학과</dd></div>
+          <div><dt>출생</dt><dd>2001년생</dd></div>
+          <div><dt>이메일</dt><dd>ps1025@hanyang.ac.kr</dd></div>
+          <div><dt>연락처</dt><dd>010-3876-2761</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">01 / ABOUT ME</p>
+          <h2>저는 이런<br>사람입니다.</h2>
+        </div>
+        <p class="section-lead">
+          차량과 열 평가 장비를 개발하며 한 분야의 지식만으로는 복합적인 문제를 해결하기 어렵다는 것을 배웠습니다.
+          요구사항을 시스템 관점에서 해석하고, 측정과 해석을 통해 결과를 검증합니다.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <strong>시스템 관점의 문제 해결</strong>
+          <p>열관리, 공력, 섀시, 회로, 펌웨어처럼 연결된 요소를 함께 살펴보고 문제의 원인을 찾습니다.</p>
+        </article>
+        <article class="summary-card">
+          <strong>해석과 측정을 통한 검증</strong>
+          <p>STAR-CCM+ 해석과 오실로스코프 신호 측정을 활용해 아이디어가 실제 조건에서 동작하는지 확인했습니다.</p>
+        </article>
+        <article class="summary-card">
+          <strong>분야를 연결하는 소통</strong>
+          <p>엔진·섀시 파트 및 회로 제작 담당자와 같은 기준으로 문제를 설명하고 개선 방향을 협의했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="skills">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">02 / CORE COMPETENCIES</p>
+          <h2>직무 역량</h2>
+        </div>
+        <p class="section-lead">
+          설계, 해석, 제어, 계측 경험을 바탕으로 열관리 시스템을 개발하고 검증할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>기계 설계 및 최적화</h3>
+          <p>자작자동차 섀시 부품의 위상 최적화와 설계를 수행하며 구조와 제작성을 함께 고려했습니다.</p>
+          <div class="tags"><span class="tag">CATIA</span><span class="tag">SolidWorks</span><span class="tag">Altair</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>열관리 및 공력 해석</h3>
+          <p>라디에이터 냉각, 유로, 공력 중심을 함께 검토하고 해석 결과를 차량 설계 개선에 반영했습니다.</p>
+          <div class="tags"><span class="tag">STAR-CCM+</span><span class="tag">NTU Method</span><span class="tag">Aerodynamics</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>임베디드 제어 및 통신</h3>
+          <p>TTV 제어 모듈에서 히터 구동, 온도 계측, 데이터 통신을 위한 펌웨어 로직을 구현했습니다.</p>
+          <div class="tags"><span class="tag">STM32</span><span class="tag">PWM</span><span class="tag">ADC</span><span class="tag">RS-485</span></div>
+        </article>
+        <article class="skill-card">
+          <h3>UI 및 계측 검증</h3>
+          <p>102개 셀의 히터와 RTD 데이터를 제어·확인하는 UI를 개발하고, 계측 신호를 기반으로 회로 문제를 검증했습니다.</p>
+          <div class="tags"><span class="tag">Python GUI</span><span class="tag">RTD Calibration</span><span class="tag">Oscilloscope</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">03 / EXPERIENCE</p>
+          <h2>경력 및<br>프로젝트</h2>
+        </div>
+        <p class="section-lead">
+          설계와 해석에서 시작해 제어와 계측 검증까지 경험의 범위를 확장해 왔습니다.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="timeline-meta">2025 - 현재 · 한양대학교 ERICA Better Lab 학부연구생</p>
+          <h3>고집적 Multi-Chip Module 냉각 평가용 Thermal Test Vehicle 개발</h3>
+          <p>오준호 교수님의 Better Lab에서 GPU 발열을 모사하는 102셀 TTV의 제어 모듈과 UI 개발을 담당했습니다.</p>
+          <ul>
+            <li>STM32 기반 PWM 히터 구동, ADC 온도 계측, RS-485 데이터 통신 로직을 구현했습니다.</li>
+            <li>오실로스코프로 정상·비정상 신호를 비교하여 회로 단선과 신호 불안정 문제를 설명하고 수정 방향을 협의했습니다.</li>
+            <li>셀별 RTD 편차를 보정하기 위한 calibration 및 offset 기능을 설계하고 UI에 반영했습니다.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-meta">2024 · BAQU4 자작자동차 전공 학회 · Aerodynamics 파트장</p>
+          <h3>자작자동차 냉각 성능 및 공력 안정성 개선</h3>
+          <p>이전 시즌 내구 레이스의 오버히팅 DNF를 해결하기 위해 에어로 파트의 역할을 냉각 성능과 차량 자세 안정성까지 확장했습니다.</p>
+          <ul>
+            <li>엔진팀과 라디에이터 냉각수 유량 및 방열 성능을 검토하고, NTU 기법으로 열교환 성능을 재검토했습니다.</li>
+            <li>STAR-CCM+ 해석을 통해 라디에이터 중앙 배치와 디퓨저 설계의 유입 공기 흐름 개선 가능성을 확인했습니다.</li>
+            <li>섀시팀과 anti-dive geometry 및 공력 중심 배치를 협의해 내구 레이스에서 냉각 문제로 인한 DNF를 방지했습니다.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-meta">2023 · BAQU4 자작자동차 전공 학회 · Chassis 파트</p>
+          <h3>섀시 부품 위상 최적화 및 설계</h3>
+          <p>CATIA, SolidWorks, Altair를 활용해 차량 구조와 부품 설계 과정을 익히고 섀시 부품의 위상 최적화와 설계를 수행했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="work">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">04 / HOW I WORK</p>
+          <h2>업무 방식</h2>
+        </div>
+        <p class="section-lead">
+          입사 후 어떤 태도로 일할 사람인지 보여주는 영역입니다.
+        </p>
+      </div>
+
+      <div class="work-style">
+        <article>
+          <span>01</span>
+          <h3>목표를 먼저 이해합니다</h3>
+          <p>업무의 목적과 기대 결과를 확인한 뒤 중요한 일부터 차근차근 실행합니다.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>진행 상황을 공유합니다</h3>
+          <p>혼자 판단하기보다 필요한 내용을 적절한 시점에 공유하여 협업의 효율을 높입니다.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>결과를 돌아보고 개선합니다</h3>
+          <p>완료한 업무를 다시 살펴보고 다음에는 더 잘할 수 있는 방법을 찾습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">CONTACT</p>
+      <h2>검증 가능한 결과를 만드는<br>엔지니어로 기여하겠습니다.</h2>
+      <p>읽어주셔서 감사합니다. 자세한 이야기는 면접에서 말씀드리겠습니다.</p>
+      <a class="contact-link" href="mailto:ps1025@hanyang.ac.kr">ps1025@hanyang.ac.kr</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> 이상진. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+ef="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
   <style>
